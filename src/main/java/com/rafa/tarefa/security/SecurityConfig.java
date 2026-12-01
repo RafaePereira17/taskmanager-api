@@ -19,7 +19,7 @@ public class SecurityConfig {
     }
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
-        http.csrf(csrf -> csrf.disable().addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)).authorizeHttpRequests(auth -> auth.requestMatchers(HttpMethod.POST, "/usuarios","/usuarios/login").permitAll().anyRequest().authenticated());
+        http.csrf(csrf -> csrf.disable().addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)).authorizeHttpRequests(auth -> auth.requestMatchers(HttpMethod.POST, "/usuarios","/usuarios/login").permitAll().requestMatchers("/swagger-ui/**","/swagger-ui.html","/v3/api-docs/**").permitAll().anyRequest().authenticated());
         
         return http.build();
     }
